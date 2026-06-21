@@ -298,32 +298,32 @@
     <div class="stats-grid">
       <div class="stat-card primary">
         <div class="label">总 Token 消耗量</div>
-        <div class="value">0</div>
+        <div class="value">2,122,838</div>
         <div class="sub-value">1 个会话</div>
       </div>
       <div class="stat-card">
         <div class="label">输入 Token</div>
-        <div class="value">0</div>
-        <div class="sub-value">占比 0%</div>
+        <div class="value">2,096,971</div>
+        <div class="sub-value">占比 98.78%</div>
       </div>
       <div class="stat-card success">
         <div class="label">缓存命中 Token</div>
-        <div class="value">0</div>
-        <div class="sub-value">命中率 0.00%</div>
+        <div class="value">1,810,304</div>
+        <div class="sub-value">命中率 86.33%</div>
       </div>
       <div class="stat-card warning">
         <div class="label">输出 Token</div>
-        <div class="value">0</div>
-        <div class="sub-value">占比 0%</div>
+        <div class="value">25,867</div>
+        <div class="sub-value">占比 1.22%</div>
       </div>
       <div class="stat-card danger">
         <div class="label">推理输出 Token</div>
-        <div class="value">0</div>
-        <div class="sub-value">占输出 0%</div>
+        <div class="value">16,985</div>
+        <div class="sub-value">占输出 65.66%</div>
       </div>
       <div class="stat-card primary">
         <div class="label">净用量</div>
-        <div class="value">0</div>
+        <div class="value">312,534</div>
         <div class="sub-value">输入-缓存 + 输出</div>
       </div>
     </div>
@@ -355,23 +355,47 @@
     </div>
 
     
+    <div class="table-card">
+      <h2>🤖 模型使用排行</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>模型名称</th>
+            <th>消耗 Token</th>
+            <th>占比</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+            <tr>
+              <td>1</td>
+              <td>gpt-5.5</td>
+              <td>2,122,838</td>
+              <td>100.00%</td>
+            </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    
 
     
     <div class="stats-grid">
       <div class="stat-card warning">
         <div class="label">📅 峰值日</div>
         <div class="value">2026-06-18</div>
-        <div class="sub-value">0 Token · 1 个会话</div>
+        <div class="sub-value">2,122,838 Token · 1 个会话</div>
       </div>
       <div class="stat-card">
         <div class="label">📊 日均 Token</div>
-        <div class="value">0</div>
+        <div class="value">2,122,838</div>
         <div class="sub-value">共 1 天</div>
       </div>
       <div class="stat-card success">
         <div class="label">💾 缓存节省</div>
-        <div class="value">0</div>
-        <div class="sub-value">相当于节省了 0.00% 的输入成本</div>
+        <div class="value">1,810,304</div>
+        <div class="sub-value">相当于节省了 86.33% 的输入成本</div>
       </div>
     </div>
     
@@ -381,34 +405,79 @@
       
     <div class="suggestion-card">
       <div class="suggestion-header">
-        <span class="category-tag">总体评估</span>
+        <span class="category-tag">推理优化</span>
+        <span class="impact-badge" style="background-color: #f59e0b">
+          中影响
+        </span>
+      </div>
+      <h3 class="suggestion-title">推理 Token 消耗较高</h3>
+      <p class="suggestion-desc">推理 Token 占输出 Token 的 65.66%，深度思考消耗较多资源。</p>
+      <div class="suggestion-content">
+        <strong>优化建议：</strong>
+        <p>对于简单任务，可在提示中要求「快速回答」或「不需要深度思考」；复杂任务保留深度思考以确保质量。</p>
+      </div>
+    </div>
+  
+    <div class="suggestion-card">
+      <div class="suggestion-header">
+        <span class="category-tag">会话管理</span>
+        <span class="impact-badge" style="background-color: #f59e0b">
+          中影响
+        </span>
+      </div>
+      <h3 class="suggestion-title">单会话 Token 消耗过高</h3>
+      <p class="suggestion-desc">平均每会话消耗 2,122,838 Token，会话可能过长。</p>
+      <div class="suggestion-content">
+        <strong>优化建议：</strong>
+        <p>对于大型任务，考虑拆分为多个子任务分别处理；定期开启新会话以避免上下文无限增长。</p>
+      </div>
+    </div>
+  
+    <div class="suggestion-card">
+      <div class="suggestion-header">
+        <span class="category-tag">输入优化</span>
+        <span class="impact-badge" style="background-color: #f59e0b">
+          中影响
+        </span>
+      </div>
+      <h3 class="suggestion-title">输入 Token 量较大</h3>
+      <p class="suggestion-desc">总输入 Token 达到 2,096,971，可能包含大量冗余上下文。</p>
+      <div class="suggestion-content">
+        <strong>优化建议：</strong>
+        <p>定期清理不需要的上下文；使用 .gitignore 或 .codexignore 排除无关文件；按需提供文件而非一次性全部加载。</p>
+      </div>
+    </div>
+  
+    <div class="suggestion-card">
+      <div class="suggestion-header">
+        <span class="category-tag">缓存优化</span>
         <span class="impact-badge" style="background-color: #10b981">
           低影响
         </span>
       </div>
-      <h3 class="suggestion-title">Token 使用健康</h3>
-      <p class="suggestion-desc">当前 Token 使用模式健康，暂无明显优化空间。</p>
+      <h3 class="suggestion-title">缓存表现优秀</h3>
+      <p class="suggestion-desc">当前缓存命中率为 86.33%，表现优秀。</p>
       <div class="suggestion-content">
         <strong>优化建议：</strong>
-        <p>继续保持良好的使用习惯，定期监控 Token 使用情况。</p>
+        <p>继续保持良好的使用习惯，在同一会话中处理相关任务以维持高缓存命中率。</p>
       </div>
     </div>
   
     </div>
 
     <div class="footer">
-      <p>由 codex-token-analyzer 生成 · 2026/6/21 13:40:07</p>
+      <p>由 codex-token-analyzer 生成 · 2026/6/21 13:48:11</p>
     </div>
   </div>
 
   <script>
     const dailyLabels = ["2026-06-18"];
-    const dailyTotalTokens = [0];
-    const dailyInputTokens = [0];
-    const dailyOutputTokens = [0];
-    const dailyCachedTokens = [0];
-    const modelLabels = [];
-    const modelData = [];
+    const dailyTotalTokens = [2122838];
+    const dailyInputTokens = [2096971];
+    const dailyOutputTokens = [25867];
+    const dailyCachedTokens = [1810304];
+    const modelLabels = ["gpt-5.5"];
+    const modelData = [2122838];
 
     function switchTab(tabName) {
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -531,7 +600,7 @@
 
     function initPieChart() {
       const ctx = document.getElementById('pieChart').getContext('2d');
-      const inputNonCached = 0;
+      const inputNonCached = 286667;
       
       new Chart(ctx, {
         type: 'doughnut',
@@ -540,9 +609,9 @@
           datasets: [{
             data: [
               inputNonCached,
-              0,
-              0,
-              0
+              1810304,
+              8882,
+              16985
             ],
             backgroundColor: [
               '#3b82f6',

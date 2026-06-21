@@ -61,7 +61,8 @@ export function analyzeTokenUsage(events: TraceEvent[]): TokenAnalysis {
 
     if (event.type === 'event_msg' && event.payload.type === 'token_count') {
       const tokenCount = event.payload as any;
-      const lastUsage = tokenCount.last_token_usage;
+      const tokenInfo = tokenCount.info || tokenCount;
+      const lastUsage = tokenInfo.last_token_usage;
       
       if (lastUsage) {
         total.input_tokens += lastUsage.input_tokens || 0;

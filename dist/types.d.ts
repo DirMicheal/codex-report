@@ -30,12 +30,19 @@ export interface EventMsgEvent extends BaseEvent {
         [key: string]: any;
     };
 }
+export interface TokenCountInfo {
+    last_token_usage: TokenUsage;
+    total_token_usage: TokenUsage;
+    model_context_window?: number;
+}
 export interface TokenCountEvent extends BaseEvent {
     type: 'event_msg';
     payload: {
         type: 'token_count';
-        last_token_usage: TokenUsage;
-        total_token_usage: TokenUsage;
+        info?: TokenCountInfo;
+        last_token_usage?: TokenUsage;
+        total_token_usage?: TokenUsage;
+        rate_limits?: any;
     };
 }
 export interface ResponseItemEvent extends BaseEvent {
